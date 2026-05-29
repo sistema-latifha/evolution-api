@@ -105,7 +105,8 @@ export class EventManager {
 
   public init(httpServer: Server): void {
     this.websocket.init(httpServer);
-    this.rabbitmq.init();
+    // DISABLED: RabbitMQ disabled to reduce costs. Uncomment to re-enable.
+    // this.rabbitmq.init();
     this.nats.init();
     this.sqs.init();
     this.pusher.init();
@@ -126,7 +127,8 @@ export class EventManager {
     extra?: Record<string, any>;
   }): Promise<void> {
     await this.websocket.emit(eventData);
-    await this.rabbitmq.emit(eventData);
+    // DISABLED: RabbitMQ disabled to reduce costs. Uncomment to re-enable.
+    // await this.rabbitmq.emit(eventData);
     await this.nats.emit(eventData);
     await this.sqs.emit(eventData);
     await this.webhook.emit(eventData);
