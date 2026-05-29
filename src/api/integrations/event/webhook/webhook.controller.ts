@@ -222,13 +222,6 @@ export class WebhookController extends EventController implements EventControlle
     while (attempts < maxRetryAttempts) {
       try {
         await httpService.post('', webhookData);
-        if (attempts > 0) {
-          this.logger.log({
-            local: `${origin}`,
-            message: `Sucesso no envio após ${attempts + 1} tentativas`,
-            url: baseURL,
-          });
-        }
         return;
       } catch (error) {
         attempts++;
@@ -272,12 +265,6 @@ export class WebhookController extends EventController implements EventControlle
           const jitter = nextDelay * jitterFactor * (Math.random() * 2 - 1);
           nextDelay = Math.max(initialDelay, nextDelay + jitter);
         }
-
-        this.logger.log({
-          local: `${origin}`,
-          message: `Aguardando ${nextDelay.toFixed(1)} segundos antes da próxima tentativa`,
-          url: baseURL,
-        });
 
         await new Promise((resolve) => setTimeout(resolve, nextDelay * 1000));
       }
